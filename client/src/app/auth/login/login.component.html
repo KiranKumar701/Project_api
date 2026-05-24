@@ -1,0 +1,77 @@
+<section class="login-page">
+  <div class="hero-panel">
+    <div class="brand-row">
+      <div class="brand-mark">MC</div>
+      <div>
+        <p class="eyebrow">Angular + Node.js demo</p>
+        <h1>MployChek access control</h1>
+      </div>
+    </div>
+
+    <p class="hero-copy">
+      A role-aware SPA with a delayed dummy API, local session memory, and an admin console for managing seeded users.
+    </p>
+
+    <div class="stat-grid">
+      <article>
+        <strong>2 roles</strong>
+        <span>General User and Admin</span>
+      </article>
+      <article>
+        <strong>Async load</strong>
+        <span>Configurable delay on every API call</span>
+      </article>
+      <article>
+        <strong>Node source</strong>
+        <span>Express API with JSON-backed persistence</span>
+      </article>
+    </div>
+
+    <div class="demo-strip">
+      <button mat-stroked-button color="primary" *ngFor="let demo of demoAccounts" (click)="fillDemoAccount(demo)">
+        {{ demo.userId }} / {{ demo.password }}
+      </button>
+    </div>
+  </div>
+
+  <mat-card class="login-card">
+    <div class="card-header">
+      <p>Secure entry</p>
+      <h2>Sign in to your workspace</h2>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="login()" class="login-form">
+      <mat-form-field appearance="fill">
+        <mat-label>User ID</mat-label>
+        <input matInput formControlName="userId" placeholder="e.g. admin01" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="Enter any strong dummy password" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Role</mat-label>
+        <mat-select formControlName="role">
+          <mat-option *ngFor="let role of roles" [value]="role">{{ role }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>API delay (ms)</mat-label>
+        <input matInput type="number" min="0" max="10000" formControlName="delayMs" />
+      </mat-form-field>
+
+      <div class="message error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <button mat-flat-button color="primary" type="submit" [disabled]="loading">
+        <mat-icon *ngIf="!loading">login</mat-icon>
+        <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="18"></mat-progress-spinner>
+        <span>{{ loading ? 'Authenticating...' : 'Enter workspace' }}</span>
+      </button>
+
+      <p class="hint">The login API creates the user record the first time a combination is submitted.</p>
+    </form>
+  </mat-card>
+</section>

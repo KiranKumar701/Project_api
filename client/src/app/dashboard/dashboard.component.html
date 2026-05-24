@@ -1,0 +1,146 @@
+<section class="dashboard-page">
+  <mat-toolbar class="topbar" color="primary">
+    <div class="brand-stack">
+      <span class="brand-badge">MC</span>
+      <div>
+        <strong>MployChek</strong>
+        <span>Role-aware async dashboard</span>
+      </div>
+    </div>
+
+    <span class="spacer"></span>
+
+    <mat-chip-set>
+      <mat-chip color="accent" highlighted>{{ currentUser?.role }}</mat-chip>
+      <mat-chip>{{ currentUser?.userId }}</mat-chip>
+    </mat-chip-set>
+
+    <button mat-stroked-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </mat-toolbar>
+
+  <div class="dashboard-grid">
+    <mat-card class="panel hero">
+      <p class="eyebrow">Logged in session</p>
+      <h1>Welcome back, {{ currentUser?.fullName || currentUser?.userId }}</h1>
+      <p class="lead">
+        The page below is loaded from a delayed API response. It keeps the UI responsive while the app waits for the
+        record payload and the user profile in parallel.
+      </p>
+
+      <div class="controls-row">
+        <mat-form-field appearance="fill">
+          <mat-label>Delay (ms)</mat-label>
+          <input matInput type="number" min="0" max="10000" [formControl]="delayControl" />
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" (click)="loadData()" [disabled]="loading">
+          <mat-icon *ngIf="!loading">refresh</mat-icon>
+          <mat-progress-spinner *ngIf="loading" diameter="18" mode="indeterminate"></mat-progress-spinner>
+          <span>{{ loading ? 'Loading...' : 'Refresh records' }}</span>
+        </button>
+
+        <button *ngIf="currentUser?.role === 'Admin'" mat-stroked-button color="accent" (click)="goToAdmin()">
+          <mat-icon>supervisor_account</mat-icon>
+          Manage users
+        </button>
+      </div>
+    </mat-card>
+
+    <div class="summary-grid">
+      <mat-card class="panel summary">
+        <span class="summary-label">Visible records</span>
+        <strong>{{ profile?.visibleRecordCount ?? records.length }}</strong>
+        <small>Filtered by the current role</small>
+      </mat-card>
+
+      <mat-card class="panel summary">
+        <span class="summary-label">Total record scope</span>
+        <strong>{{ profile?.recordCount ?? records.length }}</strong>
+        <small>Owned and accessible records</small>
+      </mat-card>
+
+      <mat-card class="panel summary">
+        <span class="summary-label">Last sync</span>
+        <strong>{{ lastLoadedAt ? (lastLoadedAt | date: 'shortTime') : 'Pending' }}</strong>
+        <small>Latest async refresh cycle</small>
+      </mat-card>
+    </div>
+
+    <mat-card class="panel profile">
+      <p class="eyebrow">User details</p>
+      <h2>{{ profile?.user.fullName || currentUser?.fullName }}</h2>
+      <div class="profile-grid" *ngIf="profile">
+        <div>
+          <span>User ID</span>
+          <strong>{{ profile.user.userId }}</strong>
+        </div>
+        <div>
+          <span>Email</span>
+          <strong>{{ profile.user.email }}</strong>
+        </div>
+        <div>
+          <span>Department</span>
+          <strong>{{ profile.user.department }}</strong>
+        </div>
+        <div>
+          <span>Status</span>
+          <strong>{{ profile.user.status }}</strong>
+        </div>
+      </div>
+      <p class="profile-note">
+        The dashboard is modular: authentication state is restored by a startup service, and all data loading is
+        handled in the user service.
+      </p>
+    </mat-card>
+
+    <mat-card class="panel records">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">API result set</p>
+          <h2>User records</h2>
+        </div>
+        <span class="status-pill">{{ loading ? 'Fetching...' : records.length + ' rows' }}</span>
+      </div>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="table-wrap">
+        <table mat-table [dataSource]="records" class="records-table">
+          <ng-container matColumnDef="recordCode">
+            <th mat-header-cell *matHeaderCellDef>Code</th>
+            <td mat-cell *matCellDef="let row">{{ row.recordCode }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef>Title</th>
+            <td mat-cell *matCellDef="let row">
+              <strong>{{ row.title }}</strong>
+              <p>{{ row.summary }}</p>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="accessLevel">
+            <th mat-header-cell *matHeaderCellDef>Access</th>
+            <td mat-cell *matCellDef="let row">{{ row.accessLevel }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let row">{{ row.status }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="updatedAt">
+            <th mat-header-cell *matHeaderCellDef>Updated</th>
+            <td mat-cell *matCellDef="let row">{{ row.updatedAt | date: 'medium' }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+    </mat-card>
+  </div>
+</section>

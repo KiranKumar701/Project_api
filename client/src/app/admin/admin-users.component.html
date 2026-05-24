@@ -1,0 +1,142 @@
+<section class="admin-page">
+  <div class="admin-hero panel">
+    <div>
+      <p class="eyebrow">Admin console</p>
+      <h1>User management</h1>
+      <p>
+        This panel edits the same data store used by the login API, so the admin can create, change, and remove users
+        while the dashboard reflects those changes.
+      </p>
+    </div>
+
+    <button mat-stroked-button routerLink="/dashboard">
+      <mat-icon>arrow_back</mat-icon>
+      Back to dashboard
+    </button>
+  </div>
+
+  <div class="layout-grid">
+    <mat-card class="panel user-form">
+      <div class="panel-title">
+        <div>
+          <p class="eyebrow">Create / edit</p>
+          <h2>{{ selectedUserId ? 'Edit user' : 'Add user' }}</h2>
+        </div>
+        <button mat-button (click)="resetForm()">Clear</button>
+      </div>
+
+      <form [formGroup]="form" class="form-grid">
+        <mat-form-field appearance="fill">
+          <mat-label>User ID</mat-label>
+          <input matInput formControlName="userId" [readonly]="!!selectedUserId" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" [placeholder]="selectedUserId ? 'Leave blank to keep existing value' : 'Required for new users'" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Full name</mat-label>
+          <input matInput formControlName="fullName" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Department</mat-label>
+          <input matInput formControlName="department" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Role</mat-label>
+          <mat-select formControlName="role">
+            <mat-option *ngFor="let role of roles" [value]="role">{{ role }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option *ngFor="let status of statuses" [value]="status">{{ status }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </form>
+
+      <div class="actions-row">
+        <button mat-flat-button color="primary" (click)="saveUser()" [disabled]="loading">
+          <mat-icon>save</mat-icon>
+          {{ selectedUserId ? 'Update user' : 'Create user' }}
+        </button>
+        <button mat-stroked-button color="accent" (click)="reloadUsers()" [disabled]="loading">
+          <mat-icon>sync</mat-icon>
+          Reload
+        </button>
+      </div>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </mat-card>
+
+    <mat-card class="panel user-list">
+      <div class="panel-title">
+        <div>
+          <p class="eyebrow">Current users</p>
+          <h2>{{ users.length }} records</h2>
+        </div>
+        <span class="status-pill" *ngIf="loading">Loading...</span>
+      </div>
+
+      <div class="table-wrap">
+        <table mat-table [dataSource]="users" class="users-table">
+          <ng-container matColumnDef="userId">
+            <th mat-header-cell *matHeaderCellDef>User ID</th>
+            <td mat-cell *matCellDef="let user">{{ user.userId }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="fullName">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let user">{{ user.fullName }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Role</th>
+            <td mat-cell *matCellDef="let user">{{ user.role }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="department">
+            <th mat-header-cell *matHeaderCellDef>Department</th>
+            <td mat-cell *matCellDef="let user">{{ user.department }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let user">{{ user.status }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="lastLoginAt">
+            <th mat-header-cell *matHeaderCellDef>Last login</th>
+            <td mat-cell *matCellDef="let user">{{ user.lastLoginAt ? (user.lastLoginAt | date: 'short') : 'Never' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let user">
+              <button mat-icon-button color="accent" (click)="selectUser(user)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteUser(user)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+    </mat-card>
+  </div>
+</section>

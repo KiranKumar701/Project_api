@@ -1,0 +1,41 @@
+:host {
+	display: block;
+	min-height: 100vh;
+}
+
+.page-shell {
+	position: relative;
+	min-height: 100vh;
+	isolation: isolate;
+}
+
+.orb {
+	position: fixed;
+	inset: auto;
+	z-index: 0;
+	border-radius: 999px;
+	filter: blur(18px);
+	opacity: 0.72;
+	pointer-events: none;
+}
+
+.orb-a {
+	top: -8rem;
+	left: -5rem;
+	width: 20rem;
+	height: 20rem;
+	background: radial-gradient(circle, rgba(119, 166, 255, 0.28), transparent 68%);
+}
+
+.orb-b {
+	right: -6rem;
+	bottom: -8rem;
+	width: 24rem;
+	height: 24rem;
+	background: radial-gradient(circle, rgba(126, 228, 198, 0.23), transparent 68%);
+}
+
+router-outlet {
+	position: relative;
+	z-index: 1;
+}

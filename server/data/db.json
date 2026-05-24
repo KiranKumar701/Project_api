@@ -1,0 +1,159 @@
+{
+  "users": [
+    {
+      "id": "abfac53f-a6dd-41fb-ac20-f4ec467dce29",
+      "userId": "admin01",
+      "password": "admin123",
+      "role": "Admin",
+      "fullName": "Avery Black",
+      "email": "avery.black@example.com",
+      "department": "Operations",
+      "status": "Active",
+      "createdAt": "2026-05-22T14:31:45.091Z",
+      "lastLoginAt": "2026-05-23T07:48:51.936Z"
+    },
+    {
+      "id": "3f5d1078-ffb3-4f10-95ae-ea7c2793fe1b",
+      "userId": "user01",
+      "password": "user123",
+      "role": "General User",
+      "fullName": "Jordan Reed",
+      "email": "jordan.reed@example.com",
+      "department": "Customer Care",
+      "status": "Active",
+      "createdAt": "2026-05-22T14:31:45.091Z",
+      "lastLoginAt": "2026-05-23T07:48:36.289Z"
+    },
+    {
+      "id": "a4629fa0-a1fb-4355-a34e-1e5ec023e00e",
+      "userId": "mongo-admin",
+      "password": "secret123",
+      "role": "Admin",
+      "fullName": "mongo-admin Admin",
+      "email": "mongo-admin@example.com",
+      "department": "Operations",
+      "status": "Active",
+      "createdAt": "2026-05-23T07:41:35.240Z",
+      "lastLoginAt": null
+    }
+  ],
+  "records": [
+    {
+      "id": "d97cd21b-48a9-4083-b9c0-0a1e96d61a7d",
+      "recordCode": "ADM-101",
+      "title": "Provision requests",
+      "summary": "Pending access provisioning requests that need approval.",
+      "accessLevel": "Admin",
+      "ownerUserId": "admin01",
+      "status": "Queued",
+      "updatedAt": "2026-05-22T14:31:45.091Z"
+    },
+    {
+      "id": "017d1d63-508f-44dc-b564-ab72f02c53ab",
+      "recordCode": "ADM-102",
+      "title": "Release gate review",
+      "summary": "Release readiness checklist with live sign-off tracking.",
+      "accessLevel": "Admin",
+      "ownerUserId": "admin01",
+      "status": "In Review",
+      "updatedAt": "2026-05-22T14:31:45.091Z"
+    },
+    {
+      "id": "b4143441-31d0-4ffe-b073-e4a979de3dc2",
+      "recordCode": "ADM-103",
+      "title": "Security posture",
+      "summary": "Security posture overview for the current sprint.",
+      "accessLevel": "Admin",
+      "ownerUserId": "admin01",
+      "status": "Good",
+      "updatedAt": "2026-05-22T14:31:45.091Z"
+    },
+    {
+      "id": "54c52841-4786-4da9-9306-82729175ce28",
+      "recordCode": "USR-201",
+      "title": "Onboarding checklist",
+      "summary": "Steps to complete your new workspace onboarding.",
+      "accessLevel": "General User",
+      "ownerUserId": "user01",
+      "status": "Open",
+      "updatedAt": "2026-05-22T14:31:45.091Z"
+    },
+    {
+      "id": "564d5eb2-ee34-4508-bdc5-671885717500",
+      "recordCode": "USR-202",
+      "title": "Support request queue",
+      "summary": "Your recent support tickets and response progress.",
+      "accessLevel": "General User",
+      "ownerUserId": "user01",
+      "status": "Waiting",
+      "updatedAt": "2026-05-22T14:31:45.091Z"
+    },
+    {
+      "id": "3378550c-0160-4a71-b62c-a4c7bb29d4d4",
+      "recordCode": "USR-203",
+      "title": "Benefits enrollment",
+      "summary": "A record visible to general users with personal tasks.",
+      "accessLevel": "General User",
+      "ownerUserId": "user01",
+      "status": "Active",
+      "updatedAt": "2026-05-22T14:31:45.091Z"
+    },
+    {
+      "id": "612f58c4-8c40-48be-8b7d-869cfbbce8e5",
+      "recordCode": "ADM-900",
+      "title": "Platform audit trail",
+      "summary": "High-level audit snapshot visible only to Admin users.",
+      "accessLevel": "Admin",
+      "ownerUserId": "admin01",
+      "status": "Healthy",
+      "updatedAt": "2026-05-22T14:31:45.091Z"
+    },
+    {
+      "id": "bb9bdbf5-2fbb-4984-a811-c9383231a36c",
+      "recordCode": "ADM-101",
+      "title": "Provision requests",
+      "summary": "Pending access provisioning requests that need approval.",
+      "accessLevel": "Admin",
+      "ownerUserId": "mongo-admin",
+      "status": "Queued",
+      "updatedAt": "2026-05-23T07:41:35.240Z"
+    },
+    {
+      "id": "a786f5e2-08a0-4da9-8046-4903dabd727a",
+      "recordCode": "ADM-102",
+      "title": "Release gate review",
+      "summary": "Release readiness checklist with live sign-off tracking.",
+      "accessLevel": "Admin",
+      "ownerUserId": "mongo-admin",
+      "status": "In Review",
+      "updatedAt": "2026-05-23T07:41:35.240Z"
+    },
+    {
+      "id": "cd6e327d-95d3-4bd6-90e2-b030d7069fc1",
+      "recordCode": "ADM-103",
+      "title": "Security posture",
+      "summary": "Security posture overview for the current sprint.",
+      "accessLevel": "Admin",
+      "ownerUserId": "mongo-admin",
+      "status": "Good",
+      "updatedAt": "2026-05-23T07:41:35.240Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "a594aae9-f474-424c-adb1-42ca8c22e095",
+      "userId": "mongo-admin",
+      "loginAt": "2026-05-23T07:41:35.240Z"
+    },
+    {
+      "id": "e53c5ba2-876d-4753-af58-43587e71baee",
+      "userId": "user01",
+      "loginAt": "2026-05-23T07:48:36.290Z"
+    },
+    {
+      "id": "c6dd79ce-6289-41bc-a996-3a1773687e55",
+      "userId": "admin01",
+      "loginAt": "2026-05-23T07:48:51.936Z"
+    }
+  ]
+}

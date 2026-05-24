@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+	--bg-0: #08111f;
+	--bg-1: #0f1b33;
+	--bg-2: #14284a;
+	--panel: rgba(10, 18, 34, 0.82);
+	--panel-strong: rgba(14, 24, 45, 0.96);
+	--line: rgba(255, 255, 255, 0.08);
+	--text: #eef4ff;
+	--muted: #aab9d6;
+	--accent: #7ee4c6;
+	--accent-2: #77a6ff;
+	--warn: #ffbe6b;
+	--danger: #ff7f9f;
+	--success: #6dde9f;
+	--shadow: 0 24px 80px rgba(2, 7, 20, 0.48);
+	--font-body: 'Space Grotesk', 'Segoe UI', sans-serif;
+	--font-display: 'IBM Plex Serif', Georgia, serif;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	color: var(--text);
+	background:
+		radial-gradient(circle at top left, rgba(119, 166, 255, 0.23), transparent 34%),
+		radial-gradient(circle at 80% 20%, rgba(126, 228, 198, 0.2), transparent 26%),
+		linear-gradient(135deg, var(--bg-0), var(--bg-1) 44%, var(--bg-2));
+	overflow-x: hidden;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+a {
+	color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+.mat-mdc-table {
+	background: transparent;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+	display: none;
+}
+
+.mat-mdc-snack-bar-container {
+	--mdc-snackbar-container-color: rgba(7, 14, 28, 0.96);
+	--mdc-snackbar-supporting-text-color: var(--text);
+}
